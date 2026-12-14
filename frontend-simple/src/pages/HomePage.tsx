@@ -16,7 +16,6 @@ export function HomePage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-10">
-      {/* Hero + Search Box */}
       <section className="rounded-2xl bg-gradient-to-br from-teal-700 to-slate-900 p-8 text-white shadow-lg">
         <h1 className="text-3xl font-bold sm:text-4xl">Book Bus Tickets Easily</h1>
         <p className="mt-2 max-w-xl text-sm text-teal-100">
@@ -81,7 +80,6 @@ export function HomePage() {
         </form>
       </section>
 
-      {/* Popular Routes */}
       <section>
         <h2 className="mb-4 text-xl font-bold text-slate-800">Popular Routes</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -107,7 +105,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Simple Features */}
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <MapPin className="h-6 w-6 text-teal-600" />

@@ -1,4 +1,4 @@
-import type { BusTrip, Seat, User } from "../types";
+import type { Booking, BusRoute, BusTrip, Seat, User } from "../types";
 
 export const CITIES = [
   "Pune",
@@ -14,8 +14,51 @@ export const DEMO_USER: User & { password: string } = {
   name: "Vaishali Dhayarkar",
   email: "traveller@smartbus.in",
   mobile: "9876543210",
+  role: "USER",
+  status: "ACTIVE",
   password: "user123",
 };
+
+export const DEMO_ADMIN: User & { password: string } = {
+  id: 2,
+  name: "SmartBus Admin",
+  email: "admin@smartbus.in",
+  mobile: "9822012345",
+  role: "ADMIN",
+  status: "ACTIVE",
+  password: "admin123",
+};
+
+export const INITIAL_USERS: Array<User & { password: string }> = [
+  DEMO_USER,
+  DEMO_ADMIN,
+  {
+    id: 3,
+    name: "Rohit Kulkarni",
+    email: "rohit.k@example.com",
+    mobile: "9765432101",
+    role: "USER",
+    status: "ACTIVE",
+    password: "user123",
+  },
+  {
+    id: 4,
+    name: "Sneha Patil",
+    email: "sneha.patil@example.com",
+    mobile: "9700112233",
+    role: "USER",
+    status: "INACTIVE",
+    password: "user123",
+  },
+];
+
+export const INITIAL_ROUTES: BusRoute[] = [
+  { id: 1, from: "Pune", to: "Mumbai", distanceKm: 148, duration: "4h 30m", status: "ACTIVE" },
+  { id: 2, from: "Mumbai", to: "Pune", distanceKm: 148, duration: "4h 45m", status: "ACTIVE" },
+  { id: 3, from: "Pune", to: "Bangalore", distanceKm: 840, duration: "13h 30m", status: "ACTIVE" },
+  { id: 4, from: "Mumbai", to: "Goa", distanceKm: 590, duration: "11h 15m", status: "ACTIVE" },
+  { id: 5, from: "Pune", to: "Nashik", distanceKm: 210, duration: "4h 30m", status: "INACTIVE" },
+];
 
 export const POPULAR_ROUTES = [
   { from: "Pune", to: "Mumbai", price: 450, duration: "4h 30m" },
@@ -41,6 +84,7 @@ export const BUS_TRIPS: BusTrip[] = [
     boardingPoints: ["Swargate", "Wakad", "Hinjewadi Phase 1"],
     droppingPoints: ["Dadar East", "Bandra", "Borivali"],
     amenities: ["AC", "WiFi", "Charging Point", "Water Bottle"],
+    active: true,
   },
   {
     id: 2,
@@ -58,6 +102,7 @@ export const BUS_TRIPS: BusTrip[] = [
     boardingPoints: ["Pune Station", "Wakad"],
     droppingPoints: ["Dadar East", "Thane"],
     amenities: ["AC", "Charging Point"],
+    active: true,
   },
   {
     id: 3,
@@ -75,6 +120,7 @@ export const BUS_TRIPS: BusTrip[] = [
     boardingPoints: ["Swargate", "Katraj", "Wakad"],
     droppingPoints: ["Majestic", "Electronic City", "Silk Board"],
     amenities: ["AC", "Blanket", "Charging Point", "Live Tracking"],
+    active: true,
   },
   {
     id: 4,
@@ -92,6 +138,7 @@ export const BUS_TRIPS: BusTrip[] = [
     boardingPoints: ["Borivali", "Bandra", "Vashi"],
     droppingPoints: ["Mapusa", "Panjim", "Margao"],
     amenities: ["AC", "Blanket", "WiFi", "Charging Point"],
+    active: true,
   },
   {
     id: 5,
@@ -109,6 +156,45 @@ export const BUS_TRIPS: BusTrip[] = [
     boardingPoints: ["Dadar", "Sion", "Vashi"],
     droppingPoints: ["Wakad", "Shivajinagar", "Swargate"],
     amenities: ["Charging Point", "Reading Light"],
+    active: true,
+  },
+];
+
+export const INITIAL_BOOKINGS: Booking[] = [
+  {
+    id: "SB-402198",
+    userId: 3,
+    userName: "Rohit Kulkarni",
+    userEmail: "rohit.k@example.com",
+    trip: BUS_TRIPS[0],
+    journeyDate: getTodayDate(),
+    boardingPoint: "Swargate",
+    droppingPoint: "Dadar East",
+    seats: ["S2", "S5"],
+    passengers: [
+      { seatNumber: "S2", name: "Rohit Kulkarni", age: "28", gender: "Male" },
+      { seatNumber: "S5", name: "Meera Kulkarni", age: "26", gender: "Female" },
+    ],
+    totalFare: 1155,
+    paymentMethod: "UPI",
+    status: "CONFIRMED",
+    bookedAt: "14/12/2026, 10:15 AM",
+  },
+  {
+    id: "SB-381045",
+    userId: 4,
+    userName: "Sneha Patil",
+    userEmail: "sneha.patil@example.com",
+    trip: BUS_TRIPS[2],
+    journeyDate: getTodayDate(),
+    boardingPoint: "Wakad",
+    droppingPoint: "Majestic",
+    seats: ["S9"],
+    passengers: [{ seatNumber: "S9", name: "Sneha Patil", age: "25", gender: "Female" }],
+    totalFare: 1260,
+    paymentMethod: "Card",
+    status: "CONFIRMED",
+    bookedAt: "13/12/2026, 06:40 PM",
   },
 ];
 

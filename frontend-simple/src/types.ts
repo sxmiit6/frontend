@@ -3,6 +3,17 @@ export interface User {
   name: string;
   email: string;
   mobile: string;
+  role: "USER" | "ADMIN";
+  status: "ACTIVE" | "INACTIVE";
+}
+
+export interface BusRoute {
+  id: number;
+  from: string;
+  to: string;
+  distanceKm: number;
+  duration: string;
+  status: "ACTIVE" | "INACTIVE";
 }
 
 export interface BusTrip {
@@ -21,6 +32,7 @@ export interface BusTrip {
   boardingPoints: string[];
   droppingPoints: string[];
   amenities: string[];
+  active: boolean;
 }
 
 export interface Seat {
@@ -39,6 +51,9 @@ export interface Passenger {
 
 export interface Booking {
   id: string;
+  userId: number;
+  userName: string;
+  userEmail: string;
   trip: BusTrip;
   journeyDate: string;
   boardingPoint: string;

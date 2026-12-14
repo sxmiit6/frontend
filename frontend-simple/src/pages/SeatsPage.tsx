@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { BUS_TRIPS, getSeatsForTrip, getTodayDate } from "../data/mockData";
+import { getSeatsForTrip, getTodayDate } from "../data/mockData";
 import { useApp } from "../context/AppContext";
 
 export function SeatsPage() {
   const { tripId } = useParams();
   const navigate = useNavigate();
-  const { draft, startBooking, setStopPoints, toggleSeat } = useApp();
+  const { trips, draft, startBooking, setStopPoints, toggleSeat } = useApp();
 
-  const trip = BUS_TRIPS.find((t) => t.id === Number(tripId));
+  const trip = trips.find((t) => t.id === Number(tripId));
 
   useEffect(() => {
     if (trip && (!draft.trip || draft.trip.id !== trip.id)) {
@@ -46,7 +46,6 @@ export function SeatsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Seat Map */}
         <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-2">
           <div className="mb-4 flex flex-wrap gap-4 text-xs text-slate-600">
             <span className="flex items-center gap-1.5">
@@ -83,7 +82,6 @@ export function SeatsPage() {
           </div>
         </div>
 
-        {/* Summary & Points */}
         <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
           <h2 className="text-lg font-bold text-slate-900">Trip Summary</h2>
 

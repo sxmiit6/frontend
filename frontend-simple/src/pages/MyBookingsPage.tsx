@@ -2,13 +2,16 @@ import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 
 export function MyBookingsPage() {
-  const { bookings, cancelBooking } = useApp();
+  const { user, bookings, cancelBooking } = useApp();
+
+  // Only show bookings belonging to the currently logged-in user
+  const myBookings = bookings.filter((b) => b.userId === user?.id);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <h1 className="mb-6 text-2xl font-bold text-slate-900">My Bookings</h1>
 
-      {bookings.length === 0 ? (
+      {myBookings.length === 0 ? (
         <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
           <p className="text-lg font-semibold text-slate-800">No bookings yet</p>
           <p className="mt-1 text-sm text-slate-500">
@@ -23,7 +26,7 @@ export function MyBookingsPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {bookings.map((booking) => (
+          {myBookings.map((booking) => (
             <div
               key={booking.id}
               className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"

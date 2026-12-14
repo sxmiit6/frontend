@@ -1,4 +1,4 @@
-import { Bus, LogOut, Ticket, User } from "lucide-react";
+import { Bus, LogOut, Shield, Ticket, User } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 
@@ -26,6 +26,15 @@ export function Navbar() {
 
           {user ? (
             <>
+              {user.role === "ADMIN" && (
+                <Link
+                  to="/admin"
+                  className="flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-amber-800 hover:bg-amber-100"
+                >
+                  <Shield className="h-4 w-4" />
+                  Admin
+                </Link>
+              )}
               <Link
                 to="/my-bookings"
                 className="flex items-center gap-1 text-slate-600 hover:text-teal-700"

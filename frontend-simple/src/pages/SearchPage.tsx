@@ -1,25 +1,26 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, Clock, Star } from "lucide-react";
-import { BUS_TRIPS, getTodayDate } from "../data/mockData";
+import { getTodayDate } from "../data/mockData";
 import { useApp } from "../context/AppContext";
 
 export function SearchPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { startBooking } = useApp();
+  const { trips, startBooking } = useApp();
 
   const from = params.get("from") || "";
   const to = params.get("to") || "";
   const date = params.get("date") || getTodayDate();
 
-  const matchingTrips = BUS_TRIPS.filter((trip) => {
+  const matchingTrips = trips.filter((trip) => {
+    if (!trip.active) return false;
     const matchFrom = !from || trip.from.toLowerCase() === from.toLowerCase();
     const matchTo = !to || trip.to.toLowerCase() === to.toLowerCase();
     return matchFrom && matchTo;
   });
 
   function handleSelectBus(tripId: number) {
-    const trip = BUS_TRIPS.find((t) => t.id === tripId);
+    const trip = trips.find((t) => t.id === tripId);
     if (!trip) return;
     startBooking(trip, date);
     navigate(`/seats/${trip.id}`);
